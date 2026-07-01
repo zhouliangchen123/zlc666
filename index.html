@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>智能对话助手</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="header">
+            <div class="header-content">
+                <div class="avatar">
+                    <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="24" cy="24" r="20" fill="#6366f1"/>
+                        <path d="M16 32h16v-2.667c0-4.4-3.533-8-8-8s-8 3.6-8 8V32z" fill="white"/>
+                        <circle cx="20" cy="18" r="2.5" fill="white"/>
+                        <circle cx="28" cy="18" r="2.5" fill="white"/>
+                    </svg>
+                </div>
+                <div class="header-info">
+                    <h1 class="title">智能对话助手</h1>
+                    <p class="subtitle">通义千问驱动 · 知识实时更新</p>
+                </div>
+                <button class="clear-btn" onclick="clearChat()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 6h18"/>
+                        <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/>
+                        <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <main class="chat-container" id="chatContainer">
+            <div class="welcome-message">
+                <div class="welcome-icon">
+                    <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="32" cy="32" r="28" fill="#f0f0f0"/>
+                        <path d="M20 40h24v-4H20v4zm0-8h24v-4H20v4z" fill="#6366f1"/>
+                        <circle cx="24" cy="24" r="3" fill="#6366f1"/>
+                        <circle cx="40" cy="24" r="3" fill="#6366f1"/>
+                    </svg>
+                </div>
+                <h2>你好！我是智能对话助手</h2>
+                <p>我可以回答你的问题，还能查询各地区的当前时间</p>
+                <div class="quick-actions">
+                    <button onclick="sendQuickMessage('今天天气怎么样？')">🌤️ 问天气</button>
+                    <button onclick="sendQuickMessage('当前北京时间')">⏰ 查时间</button>
+                    <button onclick="sendQuickMessage('给我讲个笑话')">😄 讲笑话</button>
+                </div>
+            </div>
+        </main>
+
+        <footer class="input-container">
+            <div class="time-button" onclick="showTimeInfo()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"/>
+                    <polyline points="12 6 12 12 16 14"/>
+                </svg>
+            </div>
+            <div class="input-wrapper">
+                <textarea 
+                    id="messageInput" 
+                    placeholder="输入你的问题..." 
+                    rows="1"
+                    oninput="autoResize(this)"
+                    onkeydown="handleKeydown(event)"
+                ></textarea>
+            </div>
+            <button class="send-btn" onclick="sendMessage()" id="sendBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="22" y1="2" x2="11" y2="13"/>
+                    <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                </svg>
+            </button>
+        </footer>
+
+        <div class="time-modal" id="timeModal" onclick="closeTimeModal()">
+            <div class="time-modal-content" onclick="event.stopPropagation()">
+                <div class="modal-header">
+                    <h3>🌍 全球时间查询</h3>
+                    <button class="close-btn" onclick="closeTimeModal()">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="18" y1="6" x2="6" y2="18"/>
+                            <line x1="6" y1="6" x2="18" y2="18"/>
+                        </svg>
+                    </button>
+                </div>
+                <div class="time-list" id="timeList"></div>
+            </div>
+        </div>
+
+        <div class="loading-overlay" id="loadingOverlay">
+            <div class="loading-spinner"></div>
+            <p>正在思考中...</p>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
